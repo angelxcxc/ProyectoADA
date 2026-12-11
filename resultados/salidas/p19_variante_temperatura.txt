@@ -1,0 +1,23 @@
+--- 1) Las formulas de T(|C|) con y sin temperatura (n = 100) ---
+espacio          |C|   suma k   nodos  FB y peor BT  rondas   Halving CS por pasada
+sin temp.        144       14     268        14,400       8     2,260           420
+con temp.        432       17     700        43,200       9     6,516           510
+FB = fuerza bruta, BT = backtracking, CS = Coordinate Search (n0 = 30).
+Halving usa n0 = 2. |C| crece 3 veces: fuerza bruta y el peor caso del backtracking tambien.
+Halving crece 2.88 veces: sin tope de n seria mas de 3 veces (suma por rondas), pero con n = 100
+las rondas altas ya no pueden usar mas instancias, porque cada ronda usa min(n0 * 2^r, n).
+Coordinate Search por pasada crece 1.21 veces: solo suma 3 opciones (suma k_j: 14 a 17).
+
+--- 2) Los algoritmos con temperatura: |C| = 432, n = 100, B = 8,640 (20 %) ---
+Techo sin temperatura: 63.0%   |   con temperatura: 84.0%
+algoritmo                   consultas  <=B  busqueda  validacion  resultado
+Fuerza bruta                   43,200   NO     84.0%       74.7%  OPTIMA 
+    la mejor es Rol=Asistente, Estrategia=Pros y contras, Formato=Lista, Verificacion=Sin revision, Recordatorio=Sin recordatorio, Temperatura=0.3
+Backtracking con poda          26,530   NO     84.0%       74.7%  OPTIMA 
+Backtracking con cota           1,300   SI     84.0%       74.7%  OPTIMA 
+Successive Halving n0=2         6,516   SI     63.0%       59.8%  no optima 
+Successive Halving n0=10       22,680   NO     84.0%       74.7%  OPTIMA 
+Coordinate Search n0=30         1,020   SI     69.0%       57.5%  no optima (2 pasadas)
+Coordinate Search n0=100        5,100   SI     84.0%       74.7%  OPTIMA (3 pasadas)
+
+Comprobaciones OK

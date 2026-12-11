@@ -1,0 +1,19 @@
+--- 1) Fuerza bruta con las 150 instancias ---
+Mejor configuracion encontrada: (2, 2, 0, 0, 0)
+   en texto: Rol=Asistente, Estrategia=Resumen primero, Formato=Lista, Verificacion=Revisar al final, Recordatorio=Repetir reglas
+Aciertos: 91 de 150  ->  precision = 60.67%
+Consultas gastadas  : 21600
+Formula |C| * n      : 21600
+Tiempo real         : 0.0181 segundos
+Comprobado: es la mejor configuracion REAL.
+
+--- 2) Presupuesto ---
+B = 4320 consultas. La fuerza bruta necesita 21600.
+Necesita 5.0 veces el presupuesto  ->  NO cabe.
+
+--- 3) Fuerza bruta con n instancias crecientes ---
+    n  consultas    |C|*n   segundos  mejor encontrada   es la real?
+   25       3600     3600     0.0032  (2, 1, 1, 0, 0)    NO
+   50       7200     7200     0.0063  (2, 2, 0, 0, 0)    SI
+  100      14400    14400     0.0081  (1, 1, 1, 1, 0)    NO
+  150      21600    21600     0.0207  (2, 2, 0, 0, 0)    SI

@@ -1,0 +1,17 @@
+=== 1) Un mundo (semilla 2026): |C| = 144, n = 100, peor caso |C|*n = 14,400 ===
+algoritmo                           consultas  hojas vistas  ramas podadas
+p04 (solo poda en hojas)               11,557           144              -
+p17 (cota en nodos)                     1,400            14             80
+Mejor configuracion: Rol=Asistente, Estrategia=Pros y contras, Formato=Tabla, Verificacion=Sin revision, Recordatorio=Repetir reglas  (63 de 100)
+Mismo ganador que p04: OK (sigue siendo exacto)
+
+=== 2) 60 mundos al azar (|C| = 144, n = 100): exactitud y ahorro ===
+Consultas, media de 60 mundos:  p04 = 9,983   p17 = 590
+Ahorro de p17 frente a p04: 94.1%   (frente al peor caso 14,400: 95.9%)
+En los 60 mundos el ganador fue identico al de p04: OK
+
+=== 3) 10 mundos al azar con |C| = 3,840 (n = 100) ===
+Consultas, media de 10 mundos:  p04 = 188,906   p17 = 980
+Ahorro de p17 frente a p04: 99.5%
+
+Comprobaciones OK

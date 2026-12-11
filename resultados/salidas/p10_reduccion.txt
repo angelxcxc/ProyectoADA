@@ -1,0 +1,44 @@
+--- 1) Ejemplo: 6 elementos, 4 subconjuntos, k = 2 ---
+  S1 = [0, 1, 2]
+  S2 = [2, 3]
+  S3 = [3, 4, 5]
+  S4 = [0, 3]
+  Casillas: ['Casilla1', 'Casilla2']  (cada una con 4 opciones)
+  Instancias: 6  (la instancia e exige solo la regla e)
+  |C| = 16 configuraciones
+  config   subconjuntos  instancias que pasa  elementos cubiertos
+  (0, 0)          S1+S1                    3                    3
+  (0, 1)          S1+S2                    4                    4
+  (0, 2)          S1+S3                    6                    6
+  (0, 3)          S1+S4                    4                    4
+  (1, 0)          S2+S1                    4                    4
+  (1, 1)          S2+S2                    2                    2
+  (1, 2)          S2+S3                    4                    4
+  (1, 3)          S2+S4                    3                    3
+  (2, 0)          S3+S1                    6                    6
+  (2, 1)          S3+S2                    4                    4
+  (2, 2)          S3+S3                    3                    3
+  (2, 3)          S3+S4                    4                    4
+  (3, 0)          S4+S1                    4                    4
+  (3, 1)          S4+S2                    3                    3
+  (3, 2)          S4+S3                    4                    4
+  (3, 3)          S4+S4                    2                    2
+Optimo de Cobertura Maxima (clasico)   : 6 elementos
+Optimo de prompts (fuerza bruta)       : 6 instancias, config (0, 2)
+
+--- 2) 300 instancias al azar ---
+En las 300 instancias, el optimo de Cobertura Maxima y el de prompts coincidieron.
+
+--- 3) La construccion es polinomial; |C| es exponencial ---
+  k  opciones a escribir (k*m)  instancias a escribir        |C| = m^k
+  1                         10                     50               10
+  2                         20                     50              100
+  3                         30                     50            1,000
+  5                         50                     50          100,000
+  8                         80                     50      100,000,000
+ 10                        100                     50   10,000,000,000
+
+--- 4) Coordinate Search sobre las instancias de la reduccion ---
+En 1000 corridas, la peor razon local/optimo fue 0.750
+Los valores son identicos en los dos problemas, asi que la razon local/optimo es la misma.
+La teoria (Fisher, Nemhauser y Wolsey 1978) garantiza que nunca baja de 0.500

@@ -1,0 +1,25 @@
+Instancias (clientes): 150 | Reglas posibles: 14
+Reglas que exige la instancia 0       : [11, 13]
+Reglas que cubre Rol, opcion 0         : [5, 8]
+
+--- 1) Consultas ---
+Configuracion (0, 0, 0, 0, 0) cubre las reglas: [2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13]
+Resultado con las instancias 0 a 9: [1, 0, 0, 0, 0, 1, 0, 0, 0, 1]
+Consultas gastadas hasta ahora    : 10
+
+--- 2) La verdad, calculada sin gastar consultas ---
+Peor configuracion   : 14.67%
+Mediana              : 33.33%
+Mejor configuracion  : 60.67%  <- (2, 2, 0, 0, 0)
+   en texto: Rol=Asistente, Estrategia=Resumen primero, Formato=Lista, Verificacion=Revisar al final, Recordatorio=Repetir reglas
+Consultas gastadas hasta ahora: 10 (no cambio: la verdad es gratis)
+
+--- 3) Estimar la mejor configuracion con m consultas ---
+  m =   3 consultas -> estimacion = 100.00%
+  m =  10 consultas -> estimacion = 80.00%
+  m =  30 consultas -> estimacion = 66.67%
+  m = 150 consultas -> estimacion = 60.67%
+  Verdad (150 consultas = todas las instancias) = 60.67%
+Consultas gastadas en este punto: 193
+
+Comprobaciones OK (misma semilla = mismo mundo)

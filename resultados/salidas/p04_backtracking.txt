@@ -1,0 +1,21 @@
+--- 1) Backtracking con poda ---
+Mejor configuracion: (2, 2, 0, 0, 0)
+   en texto: Rol=Asistente, Estrategia=Resumen primero, Formato=Lista, Verificacion=Revisar al final, Recordatorio=Repetir reglas
+Aciertos: 91 de 150  ->  precision = 60.67%
+Nodos visitados del arbol: 268
+Hojas alcanzadas         : 144 (de 144 )
+Hojas podadas            : 137
+Consultas gastadas       : 15601
+Peor caso |C| * n        : 21600
+Ahorro frente al peor caso: 27.8%
+Tiempo real              : 0.0095 segundos
+
+--- 2) Comparacion ---
+Mismo ganador que la fuerza bruta y que la verdad: OK
+Consultas fuerza bruta: 21600 | backtracking: 15601
+
+--- 3) Cuanto cambia segun el ORDEN en que se exploran ---
+Mejor orden (la mejor primero):  13251 consultas
+Orden del arbol (el normal)   :  15601 consultas
+Peor orden (la peor primero)  :  21520 consultas
+Peor caso teorico |C| * n     :  21600 consultas

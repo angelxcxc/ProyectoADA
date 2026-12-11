@@ -1,0 +1,32 @@
+--- 1) Successive Halving (n0 = 2) ---
+ronda  candidatos   n_r  consultas
+    0         144     2        288
+    1          72     4        288
+    2          36     8        288
+    3          18    16        288
+    4           9    32        288
+    5           5    64        320
+    6           3   128        384
+    7           2   150        300
+Total de consultas: 2444
+Ganador: (2, 2, 0, 0, 0)
+   en texto: Rol=Asistente, Estrategia=Resumen primero, Formato=Lista, Verificacion=Revisar al final, Recordatorio=Repetir reglas
+Precision REAL del ganador   : 60.67%
+Precision REAL de la mejor   : 60.67%
+Puesto real del ganador      : 1 de 144
+Cabe en el presupuesto B = 4320?  SI
+
+--- 2) Con |C| = 128 (potencia de 2) ---
+Consultas medidas              : 1792
+Formula |C| * n0 * log2(|C|)   : 1792
+
+Si |C| = 144 (no es potencia de 2) y hay tope n_r <= n:
+   |C| * n0 * log2(|C|)          = 2064.9
+   |C| * n0 * techo(log2(|C|))   = 2304
+   consultas realmente medidas   = 2444
+
+--- 3) Calidad en 50 mundos distintos (semillas 0 a 49) ---
+  n0  consultas  acierta la mejor  precision hallada  precision mejor
+   2       2444              72%             68.05%           69.55%
+   4       4270              92%             69.23%           69.55%
+   8       7260             100%             69.55%           69.55%

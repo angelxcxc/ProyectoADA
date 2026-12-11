@@ -1,0 +1,27 @@
+--- 1) Successive Halving: teorema de Karnin, Koren y Somekh (2013) ---
+Las 5 mejores precisiones reales: [0.6067, 0.5933, 0.5867, 0.5867, 0.5867]
+Brecha Delta_2 = p1 - p2 = 0.0133
+H2 = max_(i>=2) i / Delta_i^2 = 17,500   (se alcanza en i = 7)
+  n0   T = |C|*n0*techo(log2|C|)   cota del error
+   2                       2,304           1.0000   (>= 1: no dice nada)
+   4                       4,608           1.0000   (>= 1: no dice nada)
+   8                       9,216           1.0000   (>= 1: no dice nada)
+ 150                     172,800           1.0000   (>= 1: no dice nada)
+Para que la cota de error sea <= 5% haria falta n0 >= 5,284  (pero solo hay n = 150 instancias)
+
+--- 2) Submodularidad (ejemplo de 2 categorias) ---
+Ganancia de agregar B2 a {}   : 0%
+Ganancia de agregar B2 a {A2} : 60%
+Si fuera submodular, la ganancia NUNCA crece al tener mas opciones. Aqui crece.
+
+--- 3) Coordinate Search: familia de trampas (1 instancia pide {c,d}; M piden {a,b}) ---
+    M    local   optimo   razon local/optimo
+    1    50.0%    50.0%                1.000
+    2    33.3%    66.7%                0.500
+    6    14.3%    85.7%                0.167
+   10     9.1%    90.9%                0.100
+  100     1.0%    99.0%                0.010
+
+--- 4) Cobertura pura: cada instancia exige UNA sola regla ---
+En 600 corridas, la peor razon local/optimo fue 0.774
+La teoria (Fisher, Nemhauser y Wolsey 1978) garantiza que nunca baja de 0.500

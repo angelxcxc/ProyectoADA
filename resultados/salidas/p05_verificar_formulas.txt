@@ -1,0 +1,11 @@
+--- 1) Nodos del arbol ---
+Nodos por piso (formula): [1, 3, 12, 36, 72, 144]
+Total segun la formula  : 268
+Total medido (programa) : 268
+Cota N < 2|C|           : 268 < 288
+
+--- 2) Peor caso (sin poda) ---
+Consultas medidas   : 21600
+Formula |C| * n     : 21600
+
+Comprobaciones OK

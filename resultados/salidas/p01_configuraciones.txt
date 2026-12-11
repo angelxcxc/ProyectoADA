@@ -1,0 +1,14 @@
+Categorias y numero de opciones:
+  Rol: 3
+  Estrategia: 4
+  Formato: 3
+  Verificacion: 2
+  Recordatorio: 2
+
+|C| calculado multiplicando     = 144
+|C| contando la lista generada = 144
+
+Primera configuracion: (0, 0, 0, 0, 0) -> Rol=Experto, Estrategia=Paso a paso, Formato=Lista, Verificacion=Revisar al final, Recordatorio=Repetir reglas
+Ultima configuracion : (2, 3, 2, 1, 1) -> Rol=Asistente, Estrategia=Pros y contras, Formato=Parrafo, Verificacion=Sin revision, Recordatorio=Sin recordatorio
+
+Comprobaciones OK

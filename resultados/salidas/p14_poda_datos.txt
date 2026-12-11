@@ -1,0 +1,26 @@
+=== 1) Tres mundos con |C| = 144 y n = 100 ===
+Peor caso teorico |C| * n = 14,400 consultas
+mundo                         consultas  % del peor caso   precision de todas
+mejor caso (todas pasan)            243             1.7%               100.0%
+mundo tipico (semilla 2026)      11,557            80.3%    (la mejor: 63.0%)
+peor caso (todas iguales)        14,400           100.0%                33.0%
+
+=== 2) 60 mundos al azar por tamano: crece n, |C| = 144 fijo ===
+     n  peor caso  mejor caso     media    minimo    maximo  media / peor caso
+    10      1,440         153       766       402     1,060              53.2%
+    20      2,880         163     1,729       855     2,167              60.0%
+    40      5,760         183     3,883     2,518     4,715              67.4%
+    70     10,080         213     7,063     4,384     8,750              70.1%
+   100     14,400         243     9,983     7,355    11,841              69.3%
+
+=== 3) 30 mundos al azar por tamano: crece |C|, n = 100 fijo ===
+   |C|  peor caso  mejor caso     media    minimo    maximo  media / peor caso
+    32      3,200         131     2,517     1,582     2,910              78.6%
+   144     14,400         243     9,899     7,426    11,304              68.7%
+   432     43,200         531    27,245    18,831    32,124              63.1%
+  1024    102,400       1,123    59,138    39,361    71,028              57.8%
+  3840    384,000       3,939   189,976   133,083   231,252              49.5%
+
+Listo. Se guardaron las graficas en la carpeta resultados:
+  resultados/fig3_poda_vs_n.png
+  resultados/fig4_poda_vs_C.png

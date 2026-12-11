@@ -1,0 +1,21 @@
+|C| = 144   n = 100   peor caso |C|*n = 14,400   B = 2,880 (20 %)   mundos = 30
+Parametros elegidos: Halving n0 = 2   |   Coordenadas n0 = 68 (con 3 pasadas)   |   Aleatoria prueba 28 configuraciones
+
+metodo                                  consultas   <= B   optima  % del techo  busqueda  validacion
+Successive Halving (n0 maximo en B)         2,260     SI    15/30        95.4%     59.1%       56.4%
+Coordinate Search (3 pasadas en B)          2,158     SI    12/30        93.6%     58.0%       53.3%
+Busqueda aleatoria (B // n configs)         2,800     SI     6/30        92.1%     57.1%       49.6%
+
+--- Calidad (% del techo) segun el presupuesto ---
+metodo                                     B=10%     B=20%     B=30%     B=40%     B=50%
+Successive Halving (n0 maximo en B)        90.5%     95.4%     98.4%     98.8%     99.8%
+Coordinate Search (3 pasadas en B)         91.8%     93.6%     95.6%     95.6%     95.6%
+Busqueda aleatoria (B // n configs)        86.7%     92.1%     93.4%     95.4%     96.6%
+
+--- En cuantos de los 30 mundos encuentra la configuracion optima ---
+metodo                                     B=10%     B=20%     B=30%     B=40%     B=50%
+Successive Halving (n0 maximo en B)         7/30     15/30     20/30     25/30     29/30
+Coordinate Search (3 pasadas en B)         10/30     12/30     17/30     17/30     17/30
+Busqueda aleatoria (B // n configs)         3/30      6/30     10/30     14/30     18/30
+
+Listo. Se guardo la grafica: resultados/fig6_calidad_vs_presupuesto.png

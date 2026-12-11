@@ -1,0 +1,20 @@
+--- 1) Datos del repositorio ---
+Instancias de busqueda   : 100
+Instancias de validacion : 87
+Reglas (restricciones) distintas: 50
+Reglas por instancia (busqueda): media 2.45
+Instancia 0 de busqueda exige: ['letters:letter_counting2', 'startend:end_checker', 'detectable_format:title']
+
+--- 2) El mundo simulado ---
+Configuraciones |C| = 144
+Precision promedio de las 144 configuraciones: 38.6%
+Precision de la peor : 18.0%
+Precision de la mejor (techo): 63.0%   -> config (2, 3, 1, 1, 0)
+Cuantas configuraciones alcanzan el techo: 1
+Precision de la mejor en VALIDACION: 51.7%
+
+--- 3) Consultas ---
+Configuracion (1, 0, 0, 1, 0) con las instancias 0 a 9: [0, 1, 0, 0, 1, 0, 1, 1, 0, 0]
+Consultas gastadas: 10
+
+Comprobaciones OK

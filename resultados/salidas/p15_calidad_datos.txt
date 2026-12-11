@@ -1,0 +1,12 @@
+|C| = 144   n = 100   peor caso |C|*n = 14,400   presupuesto B = 2,880   mundos = 30
+
+algoritmo                 consultas  cabe en B   optima  % del techo  busqueda  validacion
+Backtracking (exacto)         9,899       0/30    30/30       100.0%     62.1%       55.9%
+Halving n0=2                  2,260      30/30    15/30        95.4%     59.1%       56.4%
+Halving n0=5                  4,600       0/30    21/30        98.5%     61.1%       54.9%
+Halving n0=10                 7,660       0/30    29/30        99.9%     62.0%       55.6%
+Halving n0=20                12,340       0/30    30/30       100.0%     62.1%       55.9%
+Coordenadas n0=30             1,036      30/30     7/30        89.4%     55.5%       51.3%
+Coordenadas n0=100            3,220      21/30    17/30        95.6%     59.3%       54.6%
+
+Listo. Se guardo la grafica: resultados/fig5_costo_vs_calidad.png

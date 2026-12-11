@@ -1,0 +1,15 @@
+|C| = 144   n = 100   peor caso |C|*n = 14,400   presupuesto B = 2,880   techo = 63.0%
+
+Algoritmo                  consultas  <=B  tiempo  resultado
+Fuerza bruta                14,400   NO   0.01s  busqueda  63.0%  validacion  51.7%  OPTIMA 
+    la mejor es Rol=Asistente, Estrategia=Pros y contras, Formato=Tabla, Verificacion=Sin revision, Recordatorio=Repetir reglas
+Backtracking con poda       11,557   NO   0.01s  busqueda  63.0%  validacion  51.7%  OPTIMA (ahorro 19.7%)
+Successive Halving n0=2      2,260   SI   0.00s  busqueda  50.0%  validacion  56.3%  no optima 
+Successive Halving n0=10     7,660   NO   0.01s  busqueda  63.0%  validacion  51.7%  OPTIMA 
+Successive Halving n0=30    15,940   NO   0.01s  busqueda  63.0%  validacion  51.7%  OPTIMA 
+
+Coordinate Search parte de (0, 0, 0, 0, 0) (precision de partida en busqueda: 33.0%)
+Coordinate Search n0=30        840   SI   0.00s  busqueda  55.0%  validacion  51.7%  no optima (2 pasadas)
+Coordinate Search n0=100     2,800   SI   0.00s  busqueda  63.0%  validacion  51.7%  OPTIMA (2 pasadas)
+
+Comprobaciones OK

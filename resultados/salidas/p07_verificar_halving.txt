@@ -1,0 +1,22 @@
+   |C|  rondas  medidas  suma exacta  cota |C|*n0*(R+2)
+   144       8     2444         2444               2880
+    32       5      320          320                448
+   128       7     1792         1792               2304
+   240       8     3724         3724               4800
+   243       8     3794         3794               4860
+  1024      10    16436        16436              24576
+
+Comprobaciones OK
+
+--- Caso del enunciado: |C| = 3840, n0 = 2 ---
+|C| * n0 * log2(|C|)       = 91,444.9   (el enunciado da 91,444: su parte entera)
+|C| * n0 * ceil(log2(|C|)) = 92,160   (12 rondas completas, sin redondear los candidatos)
+
+     n   medidas  suma exacta   nota
+   100    57,980       57,980   n real de las instancias del repositorio
+   150    62,610       62,610   n del enunciado: las rondas altas topan en n
+  4096    93,696       93,696   sin tope: cada ronda usa n0 * 2^r instancias
+
+Sin tope de n la suma exacta es 93,696 = 92,160 + 3 * 512: en las rondas 9, 10 y 11
+los candidatos 7.5, 3.75 y 1.875 se redondean hacia arriba (8, 4 y 2).
+Comprobaciones OK
