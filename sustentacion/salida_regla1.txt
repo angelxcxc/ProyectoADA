@@ -1,0 +1,5 @@
+Integrante: Miguel Angel Gomez Lara | Variante 3: Backtracking con temperatura | regla 1
+Configuracion devuelta : (2, 3, 0, 1, 1, 1)   (el ultimo numero es la temperatura: 0=0.0, 1=0.3, 2=0.7)
+En texto               : Rol=Asistente, Estrategia=Pros y contras, Formato=Lista, Verificacion=Sin revision, Recordatorio=Sin recordatorio, Temperatura=0.3
+Precision sobre las 100 instancias de busqueda: 84.0%
+Consultas gastadas     : 2500

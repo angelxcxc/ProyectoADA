@@ -38,7 +38,12 @@ def cota_nodo(sim, nivel, prefijo, restantes):
     return sum(1 for reglas in sim.exige if reglas <= potencial)
 
 
-def explorar_con_cota(sim, nivel, prefijo, opciones_por_nivel, restantes, estado):
+def aciertos_en_todas(sim, config):
+    """Cuantas de las n instancias pasa la config. Gasta n consultas."""
+    return sum(sim.consultar(config, i) for i in range(sim.n))
+
+
+def explorar_con_cota(sim, nivel, prefijo, opciones_por_nivel, restantes, estado, regla=0):
     estado["nodos"] += 1
 
     if nivel == len(opciones_por_nivel):                   # hoja
@@ -52,24 +57,72 @@ def explorar_con_cota(sim, nivel, prefijo, opciones_por_nivel, restantes, estado
             estado["mejor_config"] = config
         return
 
-    for opcion in range(opciones_por_nivel[nivel]):
+    # Que opciones de esta categoria se van a probar
+    opciones = list(range(opciones_por_nivel[nivel]))
+    if nivel == 0 and estado["grupo"] is not None:         # regla 3: solo los indices de este grupo
+        opciones = estado["grupo"]
+    if regla == 2:                                         # regla 2: solo las dos de mejor cota
+        con_cota = [(cota_nodo(sim, nivel + 1, prefijo + [op], restantes), op) for op in opciones]
+        con_cota.sort(key=lambda par: (-par[0], par[1]))   # mayor cota primero; empate: indice menor
+        opciones = [op for cota, op in con_cota[:2]]
+
+    for opcion in opciones:
         prefijo.append(opcion)
         if cota_nodo(sim, nivel + 1, prefijo, restantes) <= estado["mejor_aciertos"]:
             estado["ramas_podadas"] += 1
         else:
-            explorar_con_cota(sim, nivel + 1, prefijo, opciones_por_nivel, restantes, estado)
+            explorar_con_cota(sim, nivel + 1, prefijo, opciones_por_nivel, restantes, estado, regla)
         prefijo.pop()
 
 
-def backtracking_con_cota(sim, categorias):
+def backtracking_con_cota(sim, categorias, regla=0):
     """Devuelve un diccionario con mejor_config, mejor_aciertos, nodos, hojas, podadas
-    (hojas podadas por instancia) y ramas_podadas (ramas descartadas por la cota)."""
+    (hojas podadas por instancia) y ramas_podadas (ramas descartadas por la cota).
+    regla = 0: el algoritmo original (exacto).
+    regla = 1: sobre la mejor configuracion, se prueba cambiar una ranura mientras suba la precision.
+    regla = 2: en cada categoria se siguen solo las dos opciones de mejor cota.
+    regla = 3: los indices de la primera categoria se parten en dos grupos y se corre en cada uno."""
     opciones_por_nivel = [len(opciones) for opciones in categorias.values()]
     restantes = [reglas_de_las_casillas_restantes(sim, nivel, opciones_por_nivel)
                  for nivel in range(len(opciones_por_nivel) + 1)]
-    estado = {"mejor_config": None, "mejor_aciertos": -1,
-              "nodos": 0, "hojas": 0, "podadas": 0, "ramas_podadas": 0}
-    explorar_con_cota(sim, 0, [], opciones_por_nivel, restantes, estado)
+
+    def estado_nuevo(grupo=None):
+        return {"mejor_config": None, "mejor_aciertos": -1, "nodos": 0, "hojas": 0,
+                "podadas": 0, "ramas_podadas": 0, "grupo": grupo}
+
+    if regla == 3:
+        k = opciones_por_nivel[0]
+        grupos = [list(range(k // 2)), list(range(k // 2, k))]       # por ejemplo [0] y [1, 2]
+        estado = None
+        for grupo in grupos:
+            parcial = estado_nuevo(grupo)
+            explorar_con_cota(sim, 0, [], opciones_por_nivel, restantes, parcial, regla)
+            if estado is None or parcial["mejor_aciertos"] > estado["mejor_aciertos"]:
+                estado = parcial
+    else:
+        estado = estado_nuevo()
+        explorar_con_cota(sim, 0, [], opciones_por_nivel, restantes, estado, regla)
+
+    # Regla 1: se prueba cambiar el indice de UNA ranura (la temperatura es una ranura mas).
+    if regla == 1:
+        ganador = estado["mejor_config"]
+        mejores = aciertos_en_todas(sim, ganador)
+        hubo_mejora = True
+        while hubo_mejora:
+            hubo_mejora = False
+            for pos, k in enumerate(opciones_por_nivel):
+                for op in range(k):
+                    if op == ganador[pos]:
+                        continue
+                    vecino = ganador[:pos] + (op,) + ganador[pos + 1:]
+                    aciertos_vecino = aciertos_en_todas(sim, vecino)
+                    if aciertos_vecino > mejores:
+                        ganador, mejores = vecino, aciertos_vecino
+                        hubo_mejora = True
+                        break
+                if hubo_mejora:
+                    break
+        estado["mejor_config"], estado["mejor_aciertos"] = ganador, mejores
     return estado
 
 
