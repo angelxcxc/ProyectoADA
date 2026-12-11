@@ -46,7 +46,7 @@ def aciertos_en_todas(sim, config):
 def explorar_con_cota(sim, nivel, prefijo, opciones_por_nivel, restantes, estado, regla=0):
     estado["nodos"] += 1
 
-    if nivel == len(opciones_por_nivel):                   # hoja
+    if nivel == len(opciones_por_nivel):
         estado["hojas"] += 1
         config = tuple(prefijo)
         aciertos, usadas = evaluar_hoja(sim, config, estado["mejor_aciertos"])
@@ -57,13 +57,12 @@ def explorar_con_cota(sim, nivel, prefijo, opciones_por_nivel, restantes, estado
             estado["mejor_config"] = config
         return
 
-    # Que opciones de esta categoria se van a probar
     opciones = list(range(opciones_por_nivel[nivel]))
-    if nivel == 0 and estado["grupo"] is not None:         # regla 3: solo los indices de este grupo
+    if nivel == 0 and estado["grupo"] is not None:
         opciones = estado["grupo"]
-    if regla == 2:                                         # regla 2: solo las dos de mejor cota
+    if regla == 2:
         con_cota = [(cota_nodo(sim, nivel + 1, prefijo + [op], restantes), op) for op in opciones]
-        con_cota.sort(key=lambda par: (-par[0], par[1]))   # mayor cota primero; empate: indice menor
+        con_cota.sort(key=lambda par: (-par[0], par[1]))
         opciones = [op for cota, op in con_cota[:2]]
 
     for opcion in opciones:
@@ -92,7 +91,7 @@ def backtracking_con_cota(sim, categorias, regla=0):
 
     if regla == 3:
         k = opciones_por_nivel[0]
-        grupos = [list(range(k // 2)), list(range(k // 2, k))]       # por ejemplo [0] y [1, 2]
+        grupos = [list(range(k // 2)), list(range(k // 2, k))]
         estado = None
         for grupo in grupos:
             parcial = estado_nuevo(grupo)
@@ -103,7 +102,6 @@ def backtracking_con_cota(sim, categorias, regla=0):
         estado = estado_nuevo()
         explorar_con_cota(sim, 0, [], opciones_por_nivel, restantes, estado, regla)
 
-    # Regla 1: se prueba cambiar el indice de UNA ranura (la temperatura es una ranura mas).
     if regla == 1:
         ganador = estado["mejor_config"]
         mejores = aciertos_en_todas(sim, ganador)
